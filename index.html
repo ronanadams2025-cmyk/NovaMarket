@@ -1,20 +1,452 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nova Market</title>
-    <meta http-equiv="refresh" content="0; url=./prototype/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova Market — Магазин нового поколения</title>
+
+    <meta name="description" content="Nova Market — современный интернет-магазин электроники, техники и аксессуаров. Выбирайте лучшее по выгодным ценам.">
+    <meta name="theme-color" content="#080b12">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080b12;
+            --surface: #111722;
+            --text: #f5f7fb;
+            --muted: #8993a5;
+            --accent: #8b7cff;
+            --accent2: #4de2c5;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            top: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(111, 89, 255, .17);
+            filter: blur(130px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        header {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent2);
+            box-shadow: 0 0 12px var(--accent2);
+        }
+
+        main {
+            min-height: calc(100vh - 160px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 0;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border: 1px solid rgba(139,124,255,.25);
+            background: rgba(139,124,255,.09);
+            color: #b8adff;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: clamp(44px, 6vw, 76px);
+            line-height: 1.08;
+            letter-spacing: -4px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, #a99aff, #6ee9d2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            max-width: 500px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 17px 27px;
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s ease;
+        }
+
+        .primary {
+            background: linear-gradient(110deg, #8b7cff, #6d83ff);
+            color: white;
+            box-shadow: 0 10px 35px rgba(119,105,255,.25);
+        }
+
+        .primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(119,105,255,.4);
+        }
+
+        .secondary {
+            color: white;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.04);
+        }
+
+        .secondary:hover {
+            background: rgba(255,255,255,.1);
+        }
+
+        .features {
+            display: flex;
+            gap: 30px;
+            margin-top: 55px;
+            flex-wrap: wrap;
+        }
+
+        .feature strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .feature small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .visual {
+            min-height: 420px;
+            border: 1px solid rgba(255,255,255,.1);
+            background:
+                radial-gradient(circle at 50% 40%, rgba(139,124,255,.2), transparent 55%),
+                linear-gradient(145deg, #171d2c, #0d111b);
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(0,0,0,.3);
+        }
+
+        .visual::before,
+        .visual::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            width: 300px;
+            height: 300px;
+        }
+
+        .visual::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .product-icon {
+            position: relative;
+            z-index: 1;
+            font-size: 145px;
+            filter: drop-shadow(0 20px 35px rgba(139,124,255,.4));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 2;
+            background: rgba(20,27,42,.85);
+            border: 1px solid rgba(255,255,255,.12);
+            backdrop-filter: blur(15px);
+            padding: 14px 18px;
+            border-radius: 15px;
+        }
+
+        .card-top {
+            top: 35px;
+            left: 25px;
+        }
+
+        .card-bottom {
+            bottom: 35px;
+            right: 25px;
+        }
+
+        .floating-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .floating-card strong {
+            font-size: 14px;
+        }
+
+        footer {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255,255,255,.07);
+            color: var(--muted);
+            font-size: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        @media(max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding: 60px 0;
+            }
+
+            .visual {
+                min-height: 330px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .product-icon {
+                font-size: 110px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            header {
+                height: 75px;
+            }
+
+            .status {
+                font-size: 10px;
+            }
+
+            .features {
+                gap: 20px;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .visual {
+                min-height: 280px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Nova Market</h1>
-    <p>
-        <a href="./prototype/">
-            Перейти в интернет-магазин
-        </a>
-    </p>
-    <script>
-        window.location.replace("./prototype/");
-    </script>
+
+<header>
+    <div class="container nav">
+        <div class="logo">NOVA<span>.</span> MARKET</div>
+
+        <div class="status">
+            <span class="dot"></span>
+            Магазин онлайн
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+
+        <div class="content">
+            <div class="tag">
+                ✦ НОВОЕ ПОКОЛЕНИЕ ПОКУПОК
+            </div>
+
+            <h1>
+                Покупай<br>
+                <span>больше.</span><br>
+                Выбирай лучше.
+            </h1>
+
+            <p class="description">
+                Добро пожаловать в Nova Market — пространство современных
+                технологий, качественных товаров и выгодных покупок.
+                Всё необходимое в одном месте.
+            </p>
+
+            <div class="actions">
+                <a href="./prototype/" class="button primary">
+                    Перейти в магазин <span>→</span>
+                </a>
+
+                <a href="./prototype/" class="button secondary">
+                    Смотреть каталог
+                </a>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>01</strong>
+                    <small>Удобный каталог</small>
+                </div>
+
+                <div class="feature">
+                    <strong>02</strong>
+                    <small>Современный дизайн</small>
+                </div>
+
+                <div class="feature">
+                    <strong>03</strong>
+                    <small>Простые покупки</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <div class="floating-card card-top">
+                <small>NOVA MARKET</small>
+                <strong>Найди своё ✦</strong>
+            </div>
+
+            <div class="product-icon">🛍️</div>
+
+            <div class="floating-card card-bottom">
+                <small>ТВОЙ МИР ПОКУПОК</small>
+                <strong>Начни выбирать →</strong>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span>© <span id="year"></span> Nova Market. Все права защищены.</span>
+        <span>Создано для комфортных покупок ✦</span>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
 </body>
 </html>
+
