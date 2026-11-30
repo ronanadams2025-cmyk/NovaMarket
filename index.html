@@ -1,452 +1,1937 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Nova Market — Магазин нового поколения</title>
-
-    <meta name="description" content="Nova Market — современный интернет-магазин электроники, техники и аксессуаров. Выбирайте лучшее по выгодным ценам.">
-    <meta name="theme-color" content="#080b12">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechnoMarket — Интернет-магазин электроники и товаров для дома</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение шрифта Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            pageBg: '#f5f7fb',
+            sidebarBg: '#0f192d',
+            sidebarActive: '#243454',
+            accent: '#2b64f6',
+            accentHover: '#1d4ed8',
+            heroBlue: '#1e3b70',
+            productBg: '#dcd6ce',
+            cardBorder: '#e2e8f0'
+          }
         }
-
-        :root {
-            --bg: #080b12;
-            --surface: #111722;
-            --text: #f5f7fb;
-            --muted: #8993a5;
-            --accent: #8b7cff;
-            --accent2: #4de2c5;
-        }
-
-        body {
-            font-family: 'Manrope', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            top: -250px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(111, 89, 255, .17);
-            filter: blur(130px);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .container {
-            width: min(1150px, 90%);
-            margin: auto;
-        }
-
-        header {
-            height: 90px;
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,.07);
-            position: relative;
-            z-index: 2;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .status {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent2);
-            box-shadow: 0 0 12px var(--accent2);
-        }
-
-        main {
-            min-height: calc(100vh - 160px);
-            display: flex;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            align-items: center;
-            gap: 60px;
-            padding: 80px 0;
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 9px 15px;
-            border: 1px solid rgba(139,124,255,.25);
-            background: rgba(139,124,255,.09);
-            color: #b8adff;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 28px;
-        }
-
-        h1 {
-            font-size: clamp(44px, 6vw, 76px);
-            line-height: 1.08;
-            letter-spacing: -4px;
-            font-weight: 800;
-            margin-bottom: 25px;
-        }
-
-        h1 span {
-            background: linear-gradient(100deg, #a99aff, #6ee9d2);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .description {
-            max-width: 500px;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.9;
-            margin-bottom: 35px;
-        }
-
-        .actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .button {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            padding: 17px 27px;
-            border-radius: 13px;
-            font-size: 14px;
-            font-weight: 800;
-            transition: .3s ease;
-        }
-
-        .primary {
-            background: linear-gradient(110deg, #8b7cff, #6d83ff);
-            color: white;
-            box-shadow: 0 10px 35px rgba(119,105,255,.25);
-        }
-
-        .primary:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 40px rgba(119,105,255,.4);
-        }
-
-        .secondary {
-            color: white;
-            border: 1px solid rgba(255,255,255,.12);
-            background: rgba(255,255,255,.04);
-        }
-
-        .secondary:hover {
-            background: rgba(255,255,255,.1);
-        }
-
-        .features {
-            display: flex;
-            gap: 30px;
-            margin-top: 55px;
-            flex-wrap: wrap;
-        }
-
-        .feature strong {
-            display: block;
-            font-size: 20px;
-            margin-bottom: 5px;
-        }
-
-        .feature small {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .visual {
-            min-height: 420px;
-            border: 1px solid rgba(255,255,255,.1);
-            background:
-                radial-gradient(circle at 50% 40%, rgba(139,124,255,.2), transparent 55%),
-                linear-gradient(145deg, #171d2c, #0d111b);
-            border-radius: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 30px 100px rgba(0,0,0,.3);
-        }
-
-        .visual::before,
-        .visual::after {
-            content: "";
-            position: absolute;
-            border: 1px solid rgba(255,255,255,.08);
-            border-radius: 50%;
-            width: 300px;
-            height: 300px;
-        }
-
-        .visual::after {
-            width: 400px;
-            height: 400px;
-        }
-
-        .product-icon {
-            position: relative;
-            z-index: 1;
-            font-size: 145px;
-            filter: drop-shadow(0 20px 35px rgba(139,124,255,.4));
-            animation: float 4s ease-in-out infinite;
-        }
-
-        .floating-card {
-            position: absolute;
-            z-index: 2;
-            background: rgba(20,27,42,.85);
-            border: 1px solid rgba(255,255,255,.12);
-            backdrop-filter: blur(15px);
-            padding: 14px 18px;
-            border-radius: 15px;
-        }
-
-        .card-top {
-            top: 35px;
-            left: 25px;
-        }
-
-        .card-bottom {
-            bottom: 35px;
-            right: 25px;
-        }
-
-        .floating-card small {
-            display: block;
-            color: var(--muted);
-            font-size: 10px;
-            margin-bottom: 5px;
-        }
-
-        .floating-card strong {
-            font-size: 14px;
-        }
-
-        footer {
-            padding: 25px 0;
-            border-top: 1px solid rgba(255,255,255,.07);
-            color: var(--muted);
-            font-size: 12px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-18px); }
-        }
-
-        @media(max-width: 800px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 45px;
-                padding: 60px 0;
-            }
-
-            .visual {
-                min-height: 330px;
-            }
-
-            h1 {
-                letter-spacing: -2px;
-            }
-
-            .product-icon {
-                font-size: 110px;
-            }
-        }
-
-        @media(max-width: 480px) {
-            header {
-                height: 75px;
-            }
-
-            .status {
-                font-size: 10px;
-            }
-
-            .features {
-                gap: 20px;
-            }
-
-            .button {
-                width: 100%;
-            }
-
-            .visual {
-                min-height: 280px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-            }
-        }
-
-        @media(prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    /* Плавные переходы и кастомный скроллбар */
+    body {
+      background-color: #f5f7fb;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+    .product-thumb-bg {
+      background: radial-gradient(circle at 35% 30%, #e5e0d9 0%, #dcd6ce 65%, #cfc7bd 100%);
+    }
+    /* Анимация появления страниц */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-transition {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    /* Стилизация toggle switch из preferences.svg */
+    .toggle-checkbox:checked {
+      right: 2px;
+      border-color: #2b64f6;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #2b64f6;
+    }
+  </style>
 </head>
+<body class="bg-pageBg min-h-screen flex flex-col lg:flex-row antialiased selection:bg-accent selection:text-white">
 
-<body>
-
-<header>
-    <div class="container nav">
-        <div class="logo">NOVA<span>.</span> MARKET</div>
-
-        <div class="status">
-            <span class="dot"></span>
-            Магазин онлайн
-        </div>
+  <!-- Мобильная верхняя шапка (соответствует home_mobile.svg и catalog_mobile.svg) -->
+  <header class="lg:hidden bg-sidebarBg text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+      <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight">TechnoMarket</span>
     </div>
-</header>
-
-<main class="container">
-    <section class="hero">
-
-        <div class="content">
-            <div class="tag">
-                ✦ НОВОЕ ПОКОЛЕНИЕ ПОКУПОК
-            </div>
-
-            <h1>
-                Покупай<br>
-                <span>больше.</span><br>
-                Выбирай лучше.
-            </h1>
-
-            <p class="description">
-                Добро пожаловать в Nova Market — пространство современных
-                технологий, качественных товаров и выгодных покупок.
-                Всё необходимое в одном месте.
-            </p>
-
-            <div class="actions">
-                <a href="./prototype/" class="button primary">
-                    Перейти в магазин <span>→</span>
-                </a>
-
-                <a href="./prototype/" class="button secondary">
-                    Смотреть каталог
-                </a>
-            </div>
-
-            <div class="features">
-                <div class="feature">
-                    <strong>01</strong>
-                    <small>Удобный каталог</small>
-                </div>
-
-                <div class="feature">
-                    <strong>02</strong>
-                    <small>Современный дизайн</small>
-                </div>
-
-                <div class="feature">
-                    <strong>03</strong>
-                    <small>Простые покупки</small>
-                </div>
-            </div>
-        </div>
-
-        <div class="visual">
-            <div class="floating-card card-top">
-                <small>NOVA MARKET</small>
-                <strong>Найди своё ✦</strong>
-            </div>
-
-            <div class="product-icon">🛍️</div>
-
-            <div class="floating-card card-bottom">
-                <small>ТВОЙ МИР ПОКУПОК</small>
-                <strong>Начни выбирать →</strong>
-            </div>
-        </div>
-
-    </section>
-</main>
-
-<footer>
-    <div class="container footer-inner">
-        <span>© <span id="year"></span> Nova Market. Все права защищены.</span>
-        <span>Создано для комфортных покупок ✦</span>
+    <div class="flex items-center gap-2">
+      <button onclick="navigateTo('cart')" class="relative p-2 rounded-lg bg-sidebarActive/70 hover:bg-sidebarActive transition">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span id="mobile-cart-badge" class="hidden absolute -top-1 -right-1 bg-accent text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </button>
+      <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-sidebarActive/70 hover:bg-sidebarActive transition" aria-label="Меню">
+        <svg id="menu-icon-open" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
     </div>
-</footer>
+  </header>
 
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-</script>
+  <!-- Выдвижное мобильное меню -->
+  <div id="mobile-drawer" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="toggleMobileMenu()">
+    <div class="w-64 bg-sidebarBg h-full p-5 flex flex-col justify-between text-white" onclick="event.stopPropagation()">
+      <div>
+        <div class="flex items-center gap-3 mb-8 pb-4 border-b border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-lg">TechnoMarket</span>
+        </div>
+        <nav id="mobile-nav-links" class="space-y-1.5"></nav>
+      </div>
+      <div class="pt-4 border-t border-slate-800 text-xs text-slate-400">
+        TechnoMarket © 2026
+      </div>
+    </div>
+  </div>
 
+  <!-- Фиксированная боковая навигационная панель (слева, ~240px, #0f192d как на макетах) -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-[240px] lg:fixed lg:inset-y-0 bg-sidebarBg text-white z-30 select-none">
+    <!-- Логотип сверху слева: ярко-синий скруглённый квадрат #2b64f6 + название -->
+    <div class="p-6 flex items-center gap-3.5 cursor-pointer" onclick="navigateTo('home')">
+      <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-bold text-lg tracking-tight block leading-none">TechnoMarket</span>
+        <span class="text-[11px] text-slate-400 mt-1 block">Электроника и дом</span>
+      </div>
+    </div>
+
+    <!-- Навигационное меню -->
+    <nav id="desktop-nav-links" class="flex-1 px-3.5 py-2 space-y-1.5 overflow-y-auto"></nav>
+
+    <!-- Карточка пользователя снизу сайдбара -->
+    <div class="p-4 m-3.5 rounded-xl bg-sidebarActive/50 border border-slate-700/50">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center font-bold text-sm" id="sidebar-user-avatar">
+          АС
+        </div>
+        <div class="min-w-0 flex-1">
+          <p id="sidebar-user-name" class="text-sm font-medium text-white truncate">Алексей Смирнов</p>
+          <p id="sidebar-user-role" class="text-xs text-slate-400 truncate">Premium клиент</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Основная рабочая область справа от сайдбара -->
+  <div class="flex-1 lg:pl-[240px] flex flex-col min-h-screen">
+    
+    <!-- Верхняя панель (Header): строка поиска справа сверху, быстрый доступ к корзине и профилю -->
+    <header class="w-full px-4 sm:px-8 pt-4 pb-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <!-- Хлебные крошки / заголовок текущего раздела -->
+      <div class="flex items-center gap-2 text-sm text-slate-500">
+        <span class="font-medium text-slate-800" id="header-page-title">Главная</span>
+        <span class="text-slate-300">/</span>
+        <span id="header-page-subtitle" class="text-xs sm:text-sm">Обзор магазина</span>
+      </div>
+
+      <!-- Правая часть хедера: белое поле поиска с тонкой рамкой и скруглёнными углами (как на всех SVG) + кнопки -->
+      <div class="flex items-center gap-3 justify-end">
+        <div class="relative flex-1 sm:w-64 md:w-72">
+          <input 
+            type="text" 
+            id="global-search-input"
+            placeholder="Поиск товаров..." 
+            oninput="handleGlobalSearch(this.value)"
+            onkeydown="if(event.key==='Enter') navigateTo('catalog')"
+            class="w-full bg-white border border-cardBorder rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 transition shadow-2xs"
+          >
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Быстрый доступ к корзине -->
+        <button 
+          onclick="navigateTo('cart')" 
+          class="hidden sm:flex items-center gap-2 bg-white border border-cardBorder hover:border-accent/50 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition shadow-2xs relative"
+          title="Корзина"
+        >
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>Корзина</span>
+          <span id="desktop-cart-badge" class="bg-accent text-white text-xs font-semibold px-1.5 py-0.5 rounded-md">1</span>
+        </button>
+
+        <!-- Быстрый доступ к профилю -->
+        <button 
+          onclick="navigateTo('account')" 
+          class="hidden sm:flex items-center justify-center w-9 h-9 bg-white border border-cardBorder hover:border-accent/50 rounded-xl text-slate-700 transition shadow-2xs"
+          title="Личный кабинет"
+        >
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Контейнер динамического контента страниц -->
+    <main id="app-content" class="flex-1 px-4 sm:px-8 py-4 max-w-[1400px] w-full mx-auto">
+      <!-- Содержимое рендерится через JavaScript -->
+    </main>
+
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) вместо alert() -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Модальное окно добавления товара в админ-панели -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-cardBorder rounded-2xl max-w-md w-full p-6 shadow-xl page-transition">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Добавить новый товар</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="handleAddProduct(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Название товара</label>
+          <input type="text" id="new-prod-name" required placeholder="Например: Умный термостат Pro" class="w-full border border-cardBorder rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Категория</label>
+            <select id="new-prod-category" class="w-full border border-cardBorder rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-accent">
+              <option value="Аудио">Аудио</option>
+              <option value="Умный дом">Умный дом</option>
+              <option value="Ноутбуки">Ноутбуки</option>
+              <option value="Часы">Часы</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Дом">Дом</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Цена (₽)</label>
+            <input type="number" id="new-prod-price" required min="100" step="100" placeholder="7900" class="w-full border border-cardBorder rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Краткое описание</label>
+          <input type="text" id="new-prod-desc" required placeholder="Минималистичный дизайн и высокая надёжность" class="w-full border border-cardBorder rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl border border-cardBorder text-sm font-medium text-slate-600 hover:bg-slate-50">Отмена</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-medium transition">Сохранить товар</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. ВСТРОЕННЫЕ СТУДИЙНЫЕ SVG-ИЛЛЮСТРАЦИИ ТОВАРОВ
+    // ==========================================
+    const PRODUCT_SVGS = {
+      headphones: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="hpBand" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#33373d"/>
+              <stop offset="50%" stop-color="#1e2024"/>
+              <stop offset="100%" stop-color="#111215"/>
+            </linearGradient>
+            <radialGradient id="hpCup" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#3b3f46"/>
+              <stop offset="70%" stop-color="#1c1e22"/>
+              <stop offset="100%" stop-color="#0e0f12"/>
+            </radialGradient>
+          </defs>
+          <!-- Тень на поверхности -->
+          <ellipse cx="122" cy="144" rx="58" ry="8" fill="rgba(0,0,0,0.16)"/>
+          <!-- Оголовье -->
+          <path d="M72 88 C72 28, 168 28, 168 88" fill="none" stroke="url(#hpBand)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M76 86 C76 34, 164 34, 164 86" fill="none" stroke="#474c54" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <!-- Дужки крепления -->
+          <rect x="66" y="76" width="8" height="24" rx="4" fill="#2b2e33"/>
+          <rect x="166" y="76" width="8" height="24" rx="4" fill="#2b2e33"/>
+          <!-- Левая чаша и амбушюр -->
+          <rect x="74" y="84" width="16" height="48" rx="8" fill="#141518"/>
+          <rect x="58" y="86" width="22" height="44" rx="11" fill="url(#hpCup)"/>
+          <!-- Правая чаша и амбушюр -->
+          <rect x="150" y="84" width="16" height="48" rx="8" fill="#141518"/>
+          <rect x="160" y="86" width="22" height="44" rx="11" fill="url(#hpCup)"/>
+          <!-- Блик на корпусе -->
+          <path d="M64 94 C64 90, 68 90, 68 94 L68 122 C68 126, 64 126, 64 122 Z" fill="#ffffff" opacity="0.12"/>
+          <path d="M172 94 C172 90, 176 90, 176 94 L176 122 C176 126, 172 126, 172 122 Z" fill="#ffffff" opacity="0.12"/>
+        </svg>`,
+      speaker: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="spkBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c4c7cc"/>
+              <stop offset="35%" stop-color="#e4e6ea"/>
+              <stop offset="75%" stop-color="#cfd2d7"/>
+              <stop offset="100%" stop-color="#aeb2b8"/>
+            </linearGradient>
+            <radialGradient id="spkTop" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#f1f3f5"/>
+              <stop offset="100%" stop-color="#d5d8de"/>
+            </radialGradient>
+            <filter id="blueGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Тень -->
+          <ellipse cx="120" cy="142" rx="56" ry="9" fill="rgba(0,0,0,0.16)"/>
+          <!-- Корпус колонки -->
+          <path d="M68 62 C68 48, 172 48, 172 62 L172 122 C172 138, 68 138, 68 122 Z" fill="url(#spkBody)"/>
+          <!-- Текстура ткани (точки) -->
+          <g fill="#8c9199" opacity="0.28">
+            <circle cx="85" cy="82" r="1"/><circle cx="95" cy="82" r="1"/><circle cx="105" cy="82" r="1"/><circle cx="115" cy="82" r="1"/><circle cx="125" cy="82" r="1"/><circle cx="135" cy="82" r="1"/><circle cx="145" cy="82" r="1"/><circle cx="155" cy="82" r="1"/>
+            <circle cx="90" cy="92" r="1"/><circle cx="100" cy="92" r="1"/><circle cx="110" cy="92" r="1"/><circle cx="120" cy="92" r="1"/><circle cx="130" cy="92" r="1"/><circle cx="140" cy="92" r="1"/><circle cx="150" cy="92" r="1"/>
+            <circle cx="85" cy="102" r="1"/><circle cx="95" cy="102" r="1"/><circle cx="105" cy="102" r="1"/><circle cx="115" cy="102" r="1"/><circle cx="125" cy="102" r="1"/><circle cx="135" cy="102" r="1"/><circle cx="145" cy="102" r="1"/><circle cx="155" cy="102" r="1"/>
+            <circle cx="90" cy="112" r="1"/><circle cx="100" cy="112" r="1"/><circle cx="110" cy="112" r="1"/><circle cx="120" cy="112" r="1"/><circle cx="130" cy="112" r="1"/><circle cx="140" cy="112" r="1"/><circle cx="150" cy="112" r="1"/>
+          </g>
+          <!-- Верхняя панель -->
+          <ellipse cx="120" cy="60" rx="51" ry="16" fill="url(#spkTop)"/>
+          <!-- Неоновое синее кольцо подсветки как в catalog.svg -->
+          <ellipse cx="120" cy="60" rx="50" ry="15.5" fill="none" stroke="#3b82f6" stroke-width="2.5" filter="url(#blueGlow)"/>
+          <!-- Кнопки сенсора -->
+          <circle cx="120" cy="60" r="3" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+        </svg>`,
+      laptop: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="scrGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="50%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.7"/>
+              <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.5"/>
+            </linearGradient>
+            <linearGradient id="aluBase" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="120" cy="140" rx="82" ry="7" fill="rgba(0,0,0,0.16)"/>
+          <!-- Крышка экрана -->
+          <rect x="56" y="28" width="128" height="82" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+          <!-- Дисплей -->
+          <rect x="61" y="33" width="118" height="72" rx="3" fill="url(#scrGrad)"/>
+          <!-- Абстрактные обои волны как на макете catalog.svg -->
+          <path d="M61 82 Q95 55, 125 76 T179 62 L179 105 L61 105 Z" fill="url(#waveGrad)" opacity="0.45"/>
+          <path d="M61 92 Q105 65, 140 86 T179 75 L179 105 L61 105 Z" fill="#60a5fa" opacity="0.25"/>
+          <!-- Нижний корпус (клавиатурный блок в перспективе) -->
+          <polygon points="56,110 184,110 198,133 42,133" fill="url(#aluBase)"/>
+          <polygon points="42,133 198,133 194,137 46,137" fill="#64748b"/>
+          <!-- Клавиатура и трекпад -->
+          <polygon points="64,113 176,113 182,123 58,123" fill="#1e293b" opacity="0.85"/>
+          <polygon points="104,125 136,125 138,131 102,131" fill="#94a3b8" opacity="0.7"/>
+        </svg>`,
+      watch: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#18181b"/>
+              <stop offset="50%" stop-color="#27272a"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </linearGradient>
+            <linearGradient id="caseGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#52525b"/>
+              <stop offset="50%" stop-color="#27272a"/>
+              <stop offset="100%" stop-color="#18181b"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="120" cy="145" rx="45" ry="6" fill="rgba(0,0,0,0.16)"/>
+          <!-- Верхний ремешок -->
+          <path d="M98 18 L142 18 L138 48 L102 48 Z" fill="url(#strapGrad)"/>
+          <!-- Нижний ремешок -->
+          <path d="M102 112 L138 112 L142 142 L98 142 Z" fill="url(#strapGrad)"/>
+          <!-- Колёсико Digital Crown -->
+          <rect x="148" y="62" width="5" height="14" rx="2" fill="#3f3f46"/>
+          <rect x="148" y="84" width="3" height="16" rx="1.5" fill="#27272a"/>
+          <!-- Корпус часов -->
+          <rect x="90" y="44" width="60" height="72" rx="16" fill="url(#caseGrad)"/>
+          <!-- Экран -->
+          <rect x="94" y="48" width="52" height="64" rx="13" fill="#090a0f"/>
+          <!-- Циферблат с тонкими рисками -->
+          <circle cx="120" cy="80" r="20" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="2 4"/>
+          <!-- Стрелки -->
+          <line x1="120" y1="80" x2="120" y2="65" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+          <line x1="120" y1="80" x2="132" y2="85" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="120" y1="80" x2="112" y2="92" stroke="#f97316" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="120" cy="80" r="2" fill="#f97316"/>
+        </svg>`,
+      lamp: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <radialGradient id="lampGlow" cx="50%" cy="65%" r="55%">
+              <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#fde68a" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e7dfd5"/>
+              <stop offset="50%" stop-color="#f7f3ed"/>
+              <stop offset="100%" stop-color="#d6ccc0"/>
+            </linearGradient>
+          </defs>
+          <!-- Тёплое свечение -->
+          <ellipse cx="120" cy="85" rx="68" ry="48" fill="url(#lampGlow)"/>
+          <!-- Основание -->
+          <ellipse cx="120" cy="138" rx="34" ry="7" fill="#d6ccc0"/>
+          <ellipse cx="120" cy="136" rx="32" ry="6" fill="#ede7df"/>
+          <!-- Тонкая стойка -->
+          <rect x="117.5" y="65" width="5" height="71" fill="#e5ddd3"/>
+          <!-- Плафон-купол как в home.svg -->
+          <path d="M74 68 C74 34, 166 34, 166 68 Z" fill="url(#shadeGrad)"/>
+          <ellipse cx="120" cy="68" rx="46" ry="7" fill="#fef9c3"/>
+        </svg>`,
+      yogamat: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="matGreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#52634c"/>
+              <stop offset="45%" stop-color="#3f4e3a"/>
+              <stop offset="100%" stop-color="#283324"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="122" cy="126" rx="76" ry="11" fill="rgba(0,0,0,0.18)"/>
+          <!-- Скрученный рулон коврика -->
+          <g transform="rotate(-10 120 85)">
+            <rect x="52" y="62" width="136" height="44" rx="22" fill="url(#matGreen)"/>
+            <!-- Торец спирали справа -->
+            <ellipse cx="174" cy="84" rx="14" ry="22" fill="#2c3828" stroke="#5b6e54" stroke-width="1.5"/>
+            <path d="M174 70 C180 70, 183 77, 183 84 C183 92, 178 97, 173 97 C168 97, 166 91, 166 84 C166 78, 170 75, 174 75 C177 75, 178 79, 178 84" fill="none" stroke="#64785d" stroke-width="2" stroke-linecap="round"/>
+            <!-- Чёрные ремни для переноски как в home.svg -->
+            <rect x="82" y="61" width="9" height="46" rx="2" fill="#18181b"/>
+            <rect x="144" y="61" width="9" height="46" rx="2" fill="#18181b"/>
+            <!-- Ручка-лямка сверху -->
+            <path d="M86 62 Q116 42, 148 62" fill="none" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+      sneakers: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="shoeBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e5dccf"/>
+              <stop offset="100%" stop-color="#cbbba6"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="122" cy="134" rx="76" ry="9" fill="rgba(0,0,0,0.16)"/>
+          <!-- Задний кроссовок -->
+          <g transform="translate(-14, -8) scale(0.95)">
+            <path d="M56 105 C56 85, 76 74, 96 74 L126 92 C148 94, 174 100, 176 114 L54 114 Z" fill="#cfc1ae"/>
+            <path d="M52 114 L178 114 C180 121, 174 125, 164 125 L56 125 C50 125, 50 118, 52 114 Z" fill="#f1ede6"/>
+          </g>
+          <!-- Передний кроссовок как в catalog_mobile.svg -->
+          <g transform="translate(8, 6)">
+            <path d="M56 105 C56 84, 78 72, 98 72 L128 91 C150 93, 176 100, 178 114 L54 114 Z" fill="url(#shoeBody)"/>
+            <!-- Декоративные накладки замши -->
+            <path d="M56 105 C64 95, 78 96, 86 114 L54 114 Z" fill="#bfa98e" opacity="0.6"/>
+            <path d="M136 93 C152 95, 172 102, 176 114 L142 114 Z" fill="#bfa98e" opacity="0.5"/>
+            <!-- Шнурки -->
+            <line x1="108" y1="78" x2="118" y2="74" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="115" y1="83" x2="125" y2="79" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="122" y1="88" x2="132" y2="84" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round"/>
+            <!-- Подошва -->
+            <path d="M51 114 L180 114 C182 122, 175 126, 164 126 L56 126 C49 126, 49 118, 51 114 Z" fill="#f5f2eb"/>
+            <path d="M54 124 L175 124 L172 127 L57 127 Z" fill="#a89882"/>
+          </g>
+        </svg>`,
+      books: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <ellipse cx="122" cy="134" rx="74" ry="10" fill="rgba(0,0,0,0.18)"/>
+          <!-- Нижняя книга (тёмно-коричневая) -->
+          <g transform="translate(0, 26)">
+            <polygon points="56,82 134,96 184,82 106,68" fill="#6b513e"/>
+            <polygon points="56,82 134,96 134,108 56,94" fill="#543e2e"/>
+            <polygon points="134,96 184,82 184,94 134,108" fill="#e6dcc8"/>
+          </g>
+          <!-- Средняя книга (бежевая) -->
+          <g transform="translate(2, 13)">
+            <polygon points="58,82 134,96 182,82 106,68" fill="#d6cbbd"/>
+            <polygon points="58,82 134,96 134,108 58,94" fill="#bfb2a2"/>
+            <polygon points="134,96 182,82 182,94 134,108" fill="#efe7d6"/>
+          </g>
+          <!-- Верхняя книга (оливково-зелёная как в catalog_mobile.svg) -->
+          <g transform="translate(-2, 0)">
+            <polygon points="60,82 134,96 180,82 106,68" fill="#4f5d47"/>
+            <polygon points="60,82 134,96 134,108 60,94" fill="#3d4936"/>
+            <polygon points="134,96 180,82 180,94 134,108" fill="#f3ecdc"/>
+          </g>
+        </svg>`,
+      mug: `
+        <svg viewBox="0 0 240 160" class="w-full h-full object-contain drop-shadow-md">
+          <defs>
+            <linearGradient id="mugGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e8dfd3"/>
+              <stop offset="40%" stop-color="#dfd3c3"/>
+              <stop offset="100%" stop-color="#c2b29f"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="115" cy="136" rx="46" ry="8" fill="rgba(0,0,0,0.16)"/>
+          <!-- Ручка кружки -->
+          <path d="M148 56 C176 56, 176 112, 148 112" fill="none" stroke="#c7b7a4" stroke-width="11" stroke-linecap="round"/>
+          <!-- Корпус кружки -->
+          <path d="M78 44 L152 44 L148 122 C148 130, 82 130, 82 122 Z" fill="url(#mugGrad)"/>
+          <!-- Верхний ободок и внутренность -->
+          <ellipse cx="115" cy="44" rx="37" ry="8" fill="#ede5da"/>
+          <ellipse cx="115" cy="44" rx="33" ry="6" fill="#bfa992"/>
+        </svg>`
+    };
+
+    // ==========================================
+    // 2. ДАННЫЕ СОСТОЯНИЯ ПРИЛОЖЕНИЯ (STATE)
+    // ==========================================
+    const state = {
+      currentPage: 'home',
+      searchQuery: '',
+      selectedCategory: 'Все',
+      sortBy: 'default',
+      isAuthenticated: true,
+      user: {
+        name: 'Алексей Смирнов',
+        email: 'alexey.smirnov@technomarket.ru',
+        phone: '+7 (999) 452-18-90',
+        address: 'г. Москва, ул. Тверская, д. 18, кв. 42',
+        status: 'Premium клиент',
+        bonuses: 2450
+      },
+      products: [
+        {
+          id: 1,
+          name: 'Беспроводные наушники Studio ANC',
+          category: 'Аудио',
+          price: 14990,
+          description: 'Активное шумоподавление, до 40 часов автономной работы и студийный звук.',
+          svgKey: 'headphones',
+          popular: true,
+          stock: 24
+        },
+        {
+          id: 2,
+          name: 'Умная колонка Sphere Mini',
+          category: 'Умный дом',
+          price: 6490,
+          description: 'Голосовой ассистент, круговая LED-подсветка и объёмное звучание 360°.',
+          svgKey: 'speaker',
+          popular: true,
+          stock: 41
+        },
+        {
+          id: 3,
+          name: 'Ультрабук AirBook Pro 14',
+          category: 'Ноутбуки',
+          price: 89990,
+          description: 'Алюминиевый корпус, дисплей Retina 120 Гц, 16 ГБ ОЗУ и SSD 512 ГБ.',
+          svgKey: 'laptop',
+          popular: false,
+          stock: 12
+        },
+        {
+          id: 4,
+          name: 'Смарт-часы Chrono S8',
+          category: 'Часы',
+          price: 19990,
+          description: 'Always-On OLED экран, мониторинг пульса и сна, влагозащита 5 ATM.',
+          svgKey: 'watch',
+          popular: false,
+          stock: 19
+        },
+        {
+          id: 5,
+          name: 'Настольная лампа Halo Warm',
+          category: 'Дом',
+          price: 4290,
+          description: 'Мягкий тёплый свет без мерцания, сенсорная регулировка яркости.',
+          svgKey: 'lamp',
+          popular: true,
+          stock: 33
+        },
+        {
+          id: 6,
+          name: 'Коврик для йоги EcoGrip',
+          category: 'Спорт',
+          price: 3190,
+          description: 'Натуральный каучук с ремнём для переноски, нескользящее покрытие.',
+          svgKey: 'yogamat',
+          popular: true,
+          stock: 50
+        },
+        {
+          id: 7,
+          name: 'Кроссовки Urban Runner Beige',
+          category: 'Спорт',
+          price: 8990,
+          description: 'Лёгкая амортизирующая подошва и дышащий верх из замши и сетки.',
+          svgKey: 'sneakers',
+          popular: false,
+          stock: 17
+        },
+        {
+          id: 8,
+          name: 'Коллекция книг «Дизайн и код»',
+          category: 'Дом',
+          price: 3890,
+          description: 'Подарочное издание из 3 томов в тканевом переплёте для вдохновения.',
+          svgKey: 'books',
+          popular: false,
+          stock: 28
+        }
+      ],
+      // В cart.svg и checkout.svg по умолчанию показаны наушники в корзине
+      cart: [
+        { productId: 1, qty: 1 }
+      ],
+      favorites: [1, 3, 4],
+      orders: [
+        {
+          id: 'TM-8492',
+          date: '26 нояб. 2026',
+          items: 'Ультрабук AirBook Pro 14',
+          total: 89990,
+          status: 'Доставлен',
+          customer: 'Алексей Смирнов'
+        },
+        {
+          id: 'TM-8451',
+          date: '14 нояб. 2026',
+          items: 'Умная колонка Sphere Mini, Настольная лампа Halo Warm',
+          total: 10780,
+          status: 'В пути',
+          customer: 'Алексей Смирнов'
+        },
+        {
+          id: 'TM-8390',
+          date: '02 нояб. 2026',
+          items: 'Смарт-часы Chrono S8',
+          total: 19990,
+          status: 'Доставлен',
+          customer: 'Мария Иванова'
+        },
+        {
+          id: 'TM-8344',
+          date: '25 окт. 2026',
+          items: 'Коврик для йоги EcoGrip (2 шт.)',
+          total: 6380,
+          status: 'В обработке',
+          customer: 'Дмитрий Козлов'
+        }
+      ],
+      // Данные для preferences.svg (12 полос интересов как на вайрфрейме + настройки)
+      preferences: {
+        interests: [
+          { label: 'Беспроводное аудио и Hi-Fi', value: 84 },
+          { label: 'Умный дом и освещение', value: 78 },
+          { label: 'Ноутбуки и рабочие станции', value: 92 },
+          { label: 'Носимая электроника и часы', value: 68 },
+          { label: 'Минималистичный интерьер', value: 75 },
+          { label: 'Фитнес и активный образ жизни', value: 88 },
+          { label: 'Книги по дизайну и архитектуре', value: 64 },
+          { label: 'Портативная акустика', value: 72 },
+          { label: 'Эргономика рабочего места', value: 86 },
+          { label: 'Эко-материалы для дома', value: 61 },
+          { label: 'Спортивная обувь и экипировка', value: 74 },
+          { label: 'Новинки и предзаказы гаджетов', value: 90 }
+        ],
+        notificationsEnabled: true,
+        personalRecommendations: true,
+        priceDropAlerts: true,
+        weeklyDigest: false
+      }
+    };
+
+    // Пункты навигации для боковой панели
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Главная', subtitle: 'Обзор магазина и акции', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>` },
+      { id: 'catalog', label: 'Каталог', subtitle: 'Электроника и товары для дома', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>` },
+      { id: 'cart', label: 'Корзина', subtitle: 'Оформление покупок', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>` },
+      { id: 'checkout', label: 'Оформление', subtitle: 'Доставка и оплата заказа', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>` },
+      { id: 'account', label: 'Личный кабинет', subtitle: 'Профиль и история заказов', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>` },
+      { id: 'preferences', label: 'Предпочтения', subtitle: 'Аналитика интересов и уведомления', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>` },
+      { id: 'auth', label: 'Авторизация', subtitle: 'Вход и смена аккаунта', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>` },
+      { id: 'admin', label: 'Админ-панель', subtitle: 'Управление заказами и складом', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>` }
+    ];
+
+    // ==========================================
+    // 3. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    // ==========================================
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-sidebarBg border-accent/40' : 'bg-slate-800 border-slate-600';
+      toast.className = `${bgClass} text-white border px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium pointer-events-auto page-transition`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function getCartCount() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => {
+        const prod = state.products.find(p => p.id === item.productId);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateCartBadges() {
+      const count = getCartCount();
+      const desktopBadge = document.getElementById('desktop-cart-badge');
+      const mobileBadge = document.getElementById('mobile-cart-badge');
+      if (desktopBadge) desktopBadge.textContent = count;
+      if (mobileBadge) {
+        mobileBadge.textContent = count;
+        mobileBadge.classList.toggle('hidden', count === 0);
+      }
+      renderNavigation();
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    // ==========================================
+    // 4. ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ (КОРЗИНА, ФИЛЬТРЫ, ЗАКАЗЫ)
+    // ==========================================
+    function addToCart(productId) {
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      const prod = state.products.find(p => p.id === productId);
+      updateCartBadges();
+      showToast(`«${prod.name}» добавлен в корзину`);
+      if (state.currentPage === 'cart') renderCurrentPage();
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      updateCartBadges();
+      renderCurrentPage();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.productId !== productId);
+      updateCartBadges();
+      renderCurrentPage();
+      showToast('Товар удалён из корзины', 'info');
+    }
+
+    function toggleFavorite(productId) {
+      if (state.favorites.includes(productId)) {
+        state.favorites = state.favorites.filter(id => id !== productId);
+        showToast('Удалено из избранного', 'info');
+      } else {
+        state.favorites.push(productId);
+        showToast('Добавлено в избранное');
+      }
+      renderCurrentPage();
+    }
+
+    function handleGlobalSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      if (state.currentPage !== 'catalog' && state.searchQuery.length > 0) {
+        navigateTo('catalog', false);
+      } else if (state.currentPage === 'catalog') {
+        renderCurrentPage();
+      }
+    }
+
+    function setCatalogCategory(cat) {
+      state.selectedCategory = cat;
+      renderCurrentPage();
+    }
+
+    function setCatalogSort(sortVal) {
+      state.sortBy = sortVal;
+      renderCurrentPage();
+    }
+
+    function submitCheckout(event) {
+      event.preventDefault();
+      if (state.cart.length === 0) {
+        showToast('Ваша корзина пуста', 'info');
+        return;
+      }
+      const name = document.getElementById('chk-name').value.trim();
+      const email = document.getElementById('chk-email').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+
+      const itemNames = state.cart.map(item => {
+        const p = state.products.find(pr => pr.id === item.productId);
+        return item.qty > 1 ? `${p.name} (${item.qty} шт.)` : p.name;
+      }).join(', ');
+
+      const subtotal = getCartSubtotal();
+      const discount = subtotal > 10000 ? Math.round(subtotal * 0.05) : 0;
+      const finalTotal = subtotal - discount;
+
+      const newOrder = {
+        id: 'TM-' + Math.floor(8500 + Math.random() * 1400),
+        date: '30 нояб. 2026',
+        items: itemNames,
+        total: finalTotal,
+        status: 'В обработке',
+        customer: name || state.user.name
+      };
+
+      state.orders.unshift(newOrder);
+      state.user.bonuses += Math.round(finalTotal * 0.03);
+      if (name) state.user.name = name;
+      if (email) state.user.email = email;
+      if (phone) state.user.phone = phone;
+      if (address) state.user.address = address;
+
+      state.cart = [];
+      updateCartBadges();
+      showToast(`Заказ ${newOrder.id} успешно оформлен!`);
+      navigateTo('account');
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      if (email) {
+        state.user.email = email;
+        const namePart = email.split('@')[0].replace(/[._]/g, ' ');
+        state.user.name = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+      }
+      state.isAuthenticated = true;
+      updateUserSidebar();
+      showToast(`Добро пожаловать, ${state.user.name}!`);
+      navigateTo('account');
+    }
+
+    function updateUserSidebar() {
+      const nameEl = document.getElementById('sidebar-user-name');
+      const avatarEl = document.getElementById('sidebar-user-avatar');
+      if (nameEl) nameEl.textContent = state.user.name;
+      if (avatarEl) {
+        const parts = state.user.name.split(' ');
+        avatarEl.textContent = (parts[0]?.[0] || 'А') + (parts[1]?.[0] || 'С');
+      }
+    }
+
+    function updateInterestValue(index, newVal) {
+      state.preferences.interests[index].value = parseInt(newVal, 10);
+      renderCurrentPage();
+    }
+
+    function togglePrefSetting(key) {
+      state.preferences[key] = !state.preferences[key];
+      renderCurrentPage();
+    }
+
+    function savePreferences() {
+      showToast('Настройки предпочтений и уведомлений сохранены');
+    }
+
+    function changeOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = newStatus;
+        showToast(`Статус заказа ${orderId} изменён на «${newStatus}»`);
+        renderCurrentPage();
+      }
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const category = document.getElementById('new-prod-category').value;
+      const price = parseInt(document.getElementById('new-prod-price').value, 10);
+      const desc = document.getElementById('new-prod-desc').value.trim();
+
+      const catSvgMap = {
+        'Аудио': 'headphones',
+        'Умный дом': 'speaker',
+        'Ноутбуки': 'laptop',
+        'Часы': 'watch',
+        'Спорт': 'yogamat',
+        'Дом': 'lamp'
+      };
+
+      const newProd = {
+        id: Date.now(),
+        name,
+        category,
+        price,
+        description: desc,
+        svgKey: catSvgMap[category] || 'speaker',
+        popular: true,
+        stock: 15
+      };
+
+      state.products.unshift(newProd);
+      closeAdminModal();
+      event.target.reset();
+      showToast(`Товар «${name}» добавлен в каталог`);
+      renderCurrentPage();
+    }
+
+    // ==========================================
+    // 5. НАВИГАЦИЯ И ОТРИСОВКА МЕНЮ (SIDEBAR ACTIVE #243454)
+    // ==========================================
+    function navigateTo(pageId, closeDrawer = true) {
+      state.currentPage = pageId;
+      const item = NAV_ITEMS.find(n => n.id === pageId) || NAV_ITEMS[0];
+      document.getElementById('header-page-title').textContent = item.label;
+      document.getElementById('header-page-subtitle').textContent = item.subtitle;
+
+      if (closeDrawer) {
+        const drawer = document.getElementById('mobile-drawer');
+        if (!drawer.classList.contains('hidden')) toggleMobileMenu();
+      }
+
+      renderNavigation();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavigation() {
+      const cartCount = getCartCount();
+      const buildLinks = (isMobile) => NAV_ITEMS.map(item => {
+        const isActive = state.currentPage === item.id;
+        // Точное соответствие активному подсвеченному блоку (#243454) из SVG-вайрфреймов
+        const activeClasses = isActive
+          ? 'bg-sidebarActive text-white font-medium shadow-xs'
+          : 'text-slate-400 hover:text-white hover:bg-sidebarActive/40';
+
+        const badge = item.id === 'cart' && cartCount > 0
+          ? `<span class="ml-auto bg-accent text-white text-[11px] font-bold px-2 py-0.5 rounded-full">${cartCount}</span>`
+          : '';
+
+        return `
+          <button 
+            onclick="navigateTo('${item.id}')" 
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all ${activeClasses}"
+          >
+            <svg class="w-5 h-5 shrink-0 ${isActive ? 'text-accent' : ''}" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              ${item.icon}
+            </svg>
+            <span class="truncate">${item.label}</span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('desktop-nav-links').innerHTML = buildLinks(false);
+      document.getElementById('mobile-nav-links').innerHTML = buildLinks(true);
+    }
+
+    // ==========================================
+    // 6. РЕНДЕРИНГ ВСЕХ 8 СТРАНИЦ ПО SVG-МАКЕТАМ
+    // ==========================================
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      switch (state.currentPage) {
+        case 'home':
+          container.innerHTML = renderHomePage();
+          break;
+        case 'catalog':
+          container.innerHTML = renderCatalogPage();
+          break;
+        case 'cart':
+          container.innerHTML = renderCartPage();
+          break;
+        case 'checkout':
+          container.innerHTML = renderCheckoutPage();
+          break;
+        case 'account':
+          container.innerHTML = renderAccountPage();
+          break;
+        case 'preferences':
+          container.innerHTML = renderPreferencesPage();
+          break;
+        case 'auth':
+          container.innerHTML = renderAuthPage();
+          break;
+        case 'admin':
+          container.innerHTML = renderAdminPage();
+          break;
+      }
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 1: ГЛАВНАЯ (home.svg и home_mobile.svg)
+    // ------------------------------------------
+    function renderHomePage() {
+      const popularProducts = state.products.filter(p => p.popular).slice(0, 4);
+
+      return `
+        <div class="space-y-6 page-transition">
+          <!-- Главный синий баннер (Hero #1e3b70 как в home.svg) -->
+          <section class="bg-heroBlue rounded-2xl p-6 sm:p-8 lg:p-10 text-white relative overflow-hidden shadow-sm">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative z-10">
+              <div class="max-w-xl flex flex-col justify-between space-y-5">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-medium mb-3">
+                    Новая коллекция 2026
+                  </span>
+                  <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
+                    Технологии и эстетика для вашего дома
+                  </h1>
+                  <p class="text-blue-100/85 text-sm sm:text-base mt-3 leading-relaxed">
+                    Беспроводная акустика, умные устройства и минималистичные аксессуары со скидкой до 20% при первом заказе.
+                  </p>
+                </div>
+                <!-- Белая кнопка CTA слева снизу как в home.svg -->
+                <div class="pt-1">
+                  <button 
+                    onclick="navigateTo('catalog')" 
+                    class="bg-white hover:bg-blue-50 text-heroBlue font-semibold text-sm px-6 py-3 rounded-xl shadow-sm transition inline-flex items-center gap-2"
+                  >
+                    <span>Перейти в каталог</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Декоративный ярко-синий скруглённый блок справа (точно по макету home.svg) -->
+              <div class="hidden sm:flex items-center justify-center shrink-0">
+                <div class="w-36 h-36 lg:w-44 lg:h-44 rounded-3xl bg-[#4f86f7] shadow-lg shadow-blue-950/30 flex flex-col items-center justify-center p-4 text-center relative">
+                  <svg class="w-16 h-16 text-white mb-1 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                  </svg>
+                  <span class="text-xs font-semibold text-white/95 tracking-wide">Звук Studio</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 карточки преимуществ/категорий в ряд под баннером (как в home.svg и home_mobile.svg 2x2) -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="setCatalogCategory('Аудио'); navigateTo('catalog')" class="bg-white border border-cardBorder rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Экспресс-доставка</h3>
+                <p class="text-xs text-slate-500 mt-0.5">За 2 часа по городу</p>
+              </div>
+            </div>
+
+            <div onclick="setCatalogCategory('Умный дом'); navigateTo('catalog')" class="bg-white border border-cardBorder rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Гарантия 2 года</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Официальный сервис</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('account')" class="bg-white border border-cardBorder rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Кэшбэк до 5%</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Бонусами на счёт</p>
+              </div>
+            </div>
+
+            <div onclick="setCatalogCategory('Дом'); navigateTo('catalog')" class="bg-white border border-cardBorder rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Умный подбор</h3>
+                <p class="text-xs text-slate-500 mt-0.5">По вашим интересам</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Сетка из 4 популярных товаров (как в home.svg: Наушники, Умная колонка, Настольная лампа, Коврик для йоги) -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Популярные товары</h2>
+                <p class="text-xs text-slate-500">Выбор покупателей TechnoMarket на этой неделе</p>
+              </div>
+              <button onclick="navigateTo('catalog')" class="text-sm font-medium text-accent hover:text-accentHover transition">
+                Смотреть все →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${popularProducts.map(prod => renderProductCard(prod, 'В корзину')).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Карточка товара (единый стиль для home.svg и catalog.svg)
+    function renderProductCard(prod, btnLabel = 'Добавить в корзину') {
+      const isFav = state.favorites.includes(prod.id);
+      return `
+        <div class="bg-white border border-cardBorder rounded-2xl p-3.5 flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition group">
+          <div>
+            <!-- Студийное изображение на бежево-сером фоне #dcd6ce -->
+            <div class="product-thumb-bg rounded-xl h-40 w-full p-3 relative overflow-hidden flex items-center justify-center">
+              <div class="w-full h-full transform group-hover:scale-105 transition-transform duration-300">
+                ${PRODUCT_SVGS[prod.svgKey] || PRODUCT_SVGS.speaker}
+              </div>
+              <button 
+                onclick="toggleFavorite(${prod.id})" 
+                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-white/85 backdrop-blur-xs flex items-center justify-center text-slate-500 hover:text-rose-500 transition shadow-2xs"
+                title="В избранное"
+              >
+                <svg class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/80 text-[11px] font-medium text-slate-700">
+                ${prod.category}
+              </span>
+            </div>
+
+            <!-- Название, описание, цена -->
+            <div class="mt-3.5 px-0.5">
+              <h3 class="text-sm font-semibold text-slate-900 line-clamp-1" title="${prod.name}">${prod.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${prod.description}</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-2 px-0.5">
+            <div class="flex items-baseline justify-between mb-3">
+              <span class="text-base font-bold text-slate-900">${formatPrice(prod.price)}</span>
+              <span class="text-[11px] text-emerald-600 font-medium">В наличии</span>
+            </div>
+            <!-- Акцентная синяя кнопка #2b64f6 во всю ширину карточки (как в catalog.svg) -->
+            <button 
+              onclick="addToCart(${prod.id})" 
+              class="w-full bg-accent hover:bg-accentHover active:scale-[0.99] text-white font-medium text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-2xs"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              <span>${btnLabel}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 2: КАТАЛОГ (catalog.svg и catalog_mobile.svg)
+    // ------------------------------------------
+    function renderCatalogPage() {
+      const categories = ['Все', 'Аудио', 'Умный дом', 'Ноутбуки', 'Часы', 'Спорт', 'Дом'];
+
+      let filtered = state.products.filter(p => {
+        const matchesCat = state.selectedCategory === 'Все' || p.category === state.selectedCategory;
+        const matchesSearch = !state.searchQuery ||
+          p.name.toLowerCase().includes(state.searchQuery) ||
+          p.description.toLowerCase().includes(state.searchQuery) ||
+          p.category.toLowerCase().includes(state.searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered = [...filtered].sort((a, b) => b.price - a.price);
+      }
+
+      return `
+        <div class="space-y-6 page-transition">
+          <!-- Широкая белая панель фильтров и сортировки сверху (точно как в catalog.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Категории -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              ${categories.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                  <button 
+                    onclick="setCatalogCategory('${cat}')" 
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition ${
+                      active 
+                        ? 'bg-accent text-white shadow-2xs' 
+                        : 'bg-pageBg text-slate-600 hover:bg-slate-200/70'
+                    }"
+                  >
+                    ${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Сортировка по цене и быстрый поиск -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <div class="relative">
+                <input 
+                  type="text" 
+                  value="${state.searchQuery}"
+                  placeholder="Фильтр по названию..." 
+                  oninput="handleGlobalSearch(this.value)"
+                  class="w-full sm:w-48 bg-pageBg border border-cardBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-accent"
+                >
+              </div>
+              <select 
+                onchange="setCatalogSort(this.value)" 
+                class="bg-white border border-cardBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-accent"
+              >
+                <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>Сортировка: По умолчанию</option>
+                <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Цена: по возрастанию</option>
+                <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Цена: по убыванию</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Сетка товаров по 4 в ряд (на мобильных 2 в ряд, как в catalog_mobile.svg) -->
+          ${filtered.length > 0 ? `
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${filtered.map(prod => renderProductCard(prod, 'Добавить в корзину')).join('')}
+            </div>
+          ` : `
+            <div class="bg-white border border-cardBorder rounded-2xl p-12 text-center">
+              <p class="text-slate-700 font-semibold text-base">Товары по вашему запросу не найдены</p>
+              <p class="text-slate-500 text-sm mt-1">Попробуйте изменить категорию или очистить строку поиска</p>
+              <button onclick="state.searchQuery=''; state.selectedCategory='Все'; document.getElementById('global-search-input').value=''; renderCurrentPage();" class="mt-4 bg-accent text-white text-sm font-medium px-5 py-2.5 rounded-xl">
+                Сбросить фильтры
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 3: КОРЗИНА (cart.svg)
+    // ------------------------------------------
+    function renderCartPage() {
+      const subtotal = getCartSubtotal();
+      const totalCount = getCartCount();
+      const discount = subtotal > 10000 ? Math.round(subtotal * 0.05) : 0;
+      const finalTotal = subtotal - discount;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start page-transition">
+          <!-- Слева большая белая карточка со списком добавленных товаров (2/3 ширины как в cart.svg) -->
+          <div class="lg:col-span-2 bg-white border border-cardBorder rounded-2xl p-5 sm:p-6 min-h-[380px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h2 class="text-lg font-bold text-slate-900">Корзина товаров</h2>
+                <span class="text-xs font-medium text-slate-500">${totalCount} шт.</span>
+              </div>
+
+              ${state.cart.length > 0 ? `
+                <div class="divide-y divide-slate-100 mt-2">
+                  ${state.cart.map(item => {
+                    const prod = state.products.find(p => p.id === item.productId);
+                    if (!prod) return '';
+                    return `
+                      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                          <!-- Миниатюра на фоне #dcd6ce как в cart.svg -->
+                          <div class="product-thumb-bg w-20 h-20 rounded-xl p-2 shrink-0 flex items-center justify-center">
+                            ${PRODUCT_SVGS[prod.svgKey]}
+                          </div>
+                          <div>
+                            <span class="text-[11px] font-medium text-accent bg-blue-50 px-2 py-0.5 rounded-md">${prod.category}</span>
+                            <h3 class="text-sm sm:text-base font-semibold text-slate-900 mt-1">${prod.name}</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">${formatPrice(prod.price)} за шт.</p>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                          <!-- Кнопки +/- для количества -->
+                          <div class="flex items-center bg-pageBg border border-cardBorder rounded-xl p-1">
+                            <button onclick="updateCartQty(${prod.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-white text-slate-700 font-bold flex items-center justify-center transition">−</button>
+                            <span class="w-8 text-center text-sm font-semibold text-slate-900">${item.qty}</span>
+                            <button onclick="updateCartQty(${prod.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-white text-slate-700 font-bold flex items-center justify-center transition">+</button>
+                          </div>
+
+                          <div class="text-right min-w-[90px]">
+                            <p class="text-sm sm:text-base font-bold text-slate-900">${formatPrice(prod.price * item.qty)}</p>
+                          </div>
+
+                          <!-- Кнопка удаления -->
+                          <button onclick="removeFromCart(${prod.id})" class="p-2 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 transition" title="Удалить">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="py-16 text-center">
+                  <p class="text-slate-700 font-semibold">В корзине пока нет товаров</p>
+                  <p class="text-xs text-slate-500 mt-1">Выберите технику или товары для дома в нашем каталоге</p>
+                  <button onclick="navigateTo('catalog')" class="mt-4 bg-accent hover:bg-accentHover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition">
+                    Перейти в каталог
+                  </button>
+                </div>
+              `}
+            </div>
+
+            ${state.cart.length > 0 ? `
+              <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+                <button onclick="navigateTo('catalog')" class="text-sm font-medium text-accent hover:text-accentHover">
+                  ← Продолжить покупки
+                </button>
+                <span class="text-xs text-slate-400">Бесплатная доставка при заказе от 5 000 ₽</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Справа карточка итогов заказа (1/3 ширины как в cart.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-5 sm:p-6 space-y-5">
+            <h3 class="text-base font-bold text-slate-900">Итоги заказа</h3>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Товары (${totalCount} шт.)</span>
+                <span class="font-medium text-slate-900">${formatPrice(subtotal)}</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Скидка клиента (5%)</span>
+                <span class="font-medium text-emerald-600">−${formatPrice(discount)}</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Доставка</span>
+                <span class="font-medium text-slate-900">Бесплатно</span>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex justify-between items-baseline">
+                <span class="font-semibold text-slate-900">Итого к оплате</span>
+                <span class="text-xl font-bold text-slate-900">${formatPrice(finalTotal)}</span>
+              </div>
+            </div>
+
+            <!-- Синяя кнопка «Оформить заказ» как в cart.svg -->
+            <button 
+              onclick="${state.cart.length > 0 ? "navigateTo('checkout')" : "showToast('Добавьте товары в корзину', 'info')"}" 
+              class="w-full bg-accent hover:bg-accentHover text-white font-semibold text-sm py-3 px-4 rounded-xl transition shadow-sm"
+            >
+              Оформить заказ
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 4: ОФОРМЛЕНИЕ ЗАКАЗА (checkout.svg)
+    // ------------------------------------------
+    function renderCheckoutPage() {
+      const subtotal = getCartSubtotal();
+      const discount = subtotal > 10000 ? Math.round(subtotal * 0.05) : 0;
+      const finalTotal = subtotal - discount;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start page-transition">
+          <!-- Слева большая форма с 5 полями ввода (ФИО, Email, Телефон, Адрес доставки, Способ оплаты) как в checkout.svg -->
+          <div class="lg:col-span-2 bg-white border border-cardBorder rounded-2xl p-6 sm:p-8">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Оформление заказа</h2>
+            <p class="text-xs text-slate-500 mb-6">Заполните контактные данные и адрес для быстрой курьерской доставки</p>
+
+            <form onsubmit="submitCheckout(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">1. ФИО получателя</label>
+                <input 
+                  type="text" 
+                  id="chk-name" 
+                  required 
+                  value="${state.user.name}" 
+                  placeholder="Иванов Иван Иванович"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">2. Электронная почта (Email)</label>
+                <input 
+                  type="email" 
+                  id="chk-email" 
+                  required 
+                  value="${state.user.email}" 
+                  placeholder="name@example.ru"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">3. Контактный телефон</label>
+                <input 
+                  type="tel" 
+                  id="chk-phone" 
+                  required 
+                  value="${state.user.phone}" 
+                  placeholder="+7 (999) 000-00-00"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">4. Адрес доставки</label>
+                <input 
+                  type="text" 
+                  id="chk-address" 
+                  required 
+                  value="${state.user.address}" 
+                  placeholder="Город, улица, дом, квартира"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">5. Способ оплаты</label>
+                <select 
+                  id="chk-payment" 
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+                  <option value="card">Банковской картой онлайн (МИР / Visa / Mastercard)</option>
+                  <option value="sbp">Система быстрых платежей (СБП по QR-коду)</option>
+                  <option value="courier">Картой или наличными при получении курьеру</option>
+                </select>
+              </div>
+
+              <div class="pt-3">
+                <button 
+                  type="submit" 
+                  class="w-full bg-accent hover:bg-accentHover text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition shadow-sm"
+                >
+                  Подтвердить и оплатить ${formatPrice(finalTotal)}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Справа компактная карточка состава заказа с миниатюрами товаров (как в checkout.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Состав заказа</h3>
+
+            ${state.cart.length > 0 ? `
+              <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                ${state.cart.map(item => {
+                  const prod = state.products.find(p => p.id === item.productId);
+                  if (!prod) return '';
+                  return `
+                    <div class="flex items-center gap-3.5 pb-3 border-b border-slate-100 last:border-0 last:pb-0">
+                      <div class="product-thumb-bg w-14 h-14 rounded-xl p-1.5 shrink-0 flex items-center justify-center">
+                        ${PRODUCT_SVGS[prod.svgKey]}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <p class="text-xs font-semibold text-slate-900 truncate">${prod.name}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${item.qty} шт. × ${formatPrice(prod.price)}</p>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-2 text-sm">
+                <div class="flex justify-between text-slate-500 text-xs">
+                  <span>Скидка:</span>
+                  <span class="text-emerald-600 font-medium">−${formatPrice(discount)}</span>
+                </div>
+                <div class="flex justify-between items-baseline">
+                  <span class="font-semibold text-slate-900">Итого:</span>
+                  <span class="text-lg font-bold text-slate-900">${formatPrice(finalTotal)}</span>
+                </div>
+              </div>
+            ` : `
+              <p class="text-xs text-slate-500">Нет выбранных товаров для оформления.</p>
+              <button onclick="navigateTo('catalog')" class="w-full py-2.5 rounded-xl bg-pageBg text-accent text-xs font-semibold">В каталог</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 5: ЛИЧНЫЙ КАБИНЕТ (account.svg)
+    // ------------------------------------------
+    function renderAccountPage() {
+      const userOrders = state.orders;
+
+      return `
+        <div class="space-y-6 page-transition">
+          <!-- Сверху 4 карточки со статистикой (точно по макету account.svg) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Всего заказов</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-2xl font-bold text-slate-900">${userOrders.length}</span>
+                <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">+1 в ноябре</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Бонусные баллы</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-2xl font-bold text-accent">${state.user.bonuses.toLocaleString('ru-RU')}</span>
+                <span class="text-xs text-slate-400">1 балл = 1 ₽</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Избранное</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-2xl font-bold text-slate-900">${state.favorites.length}</span>
+                <button onclick="navigateTo('catalog')" class="text-xs font-medium text-accent hover:underline">Открыть</button>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Статус клиента</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-lg font-bold text-slate-900">${state.user.status}</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-accent mb-1.5"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Снизу 2 большие карточки (60/40 соотношение как в account.svg) -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <!-- Слева «История заказов» со статусами (3 колонки из 5) -->
+            <div class="lg:col-span-3 bg-white border border-cardBorder rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-slate-900">История заказов</h2>
+                <button onclick="navigateTo('catalog')" class="text-xs font-medium text-accent hover:underline">Новый заказ</button>
+              </div>
+
+              <div class="divide-y divide-slate-100">
+                ${userOrders.map(order => {
+                  const statusBadge = order.status === 'Доставлен'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : order.status === 'В пути'
+                      ? 'bg-blue-50 text-accent'
+                      : 'bg-amber-50 text-amber-700';
+                  return `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div class="min-w-0 pr-2">
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-bold text-slate-900">${order.id}</span>
+                          <span class="text-xs text-slate-400">• ${order.date}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1 truncate">${order.items}</p>
+                      </div>
+                      <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium ${statusBadge}">${order.status}</span>
+                        <span class="text-sm font-bold text-slate-900 min-w-[85px] text-right">${formatPrice(order.total)}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Справа «Профиль и адреса доставки» (2 колонки из 5) -->
+            <div class="lg:col-span-2 bg-white border border-cardBorder rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 mb-4">Профиль и адрес доставки</h2>
+                <div class="space-y-3.5 text-sm">
+                  <div class="p-3 rounded-xl bg-pageBg">
+                    <span class="text-[11px] text-slate-400 block">Покупатель</span>
+                    <span class="font-semibold text-slate-900">${state.user.name}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-pageBg">
+                    <span class="text-[11px] text-slate-400 block">Email и телефон</span>
+                    <span class="font-medium text-slate-800 block">${state.user.email}</span>
+                    <span class="text-xs text-slate-500">${state.user.phone}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-pageBg">
+                    <span class="text-[11px] text-slate-400 block">Основной адрес доставки</span>
+                    <span class="font-medium text-slate-800">${state.user.address}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-5 flex gap-2.5">
+                <button onclick="navigateTo('preferences')" class="flex-1 bg-accent hover:bg-accentHover text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition">
+                  Настроить интересы
+                </button>
+                <button onclick="navigateTo('auth')" class="px-4 py-2.5 rounded-xl border border-cardBorder text-xs font-medium text-slate-600 hover:bg-slate-50">
+                  Сменить аккаунт
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 6: ПРЕДПОЧТЕНИЯ И АНАЛИТИКА ИНТЕРЕСОВ (preferences.svg)
+    // ------------------------------------------
+    function renderPreferencesPage() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start page-transition">
+          <!-- Слева большая карточка со шкалами прогресса интересов (12 полос как на макете preferences.svg) -->
+          <div class="lg:col-span-2 bg-white border border-cardBorder rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Аналитика интересов по категориям</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Нажмите на шкалу, чтобы скорректировать персональную ленту рекомендаций</p>
+              </div>
+              <span class="text-xs font-medium text-accent bg-blue-50 px-3 py-1 rounded-full self-start">AI-профиль активен</span>
+            </div>
+
+            <div class="space-y-4">
+              ${state.preferences.interests.map((item, idx) => `
+                <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
+                  <div class="sm:col-span-5 flex items-center justify-between sm:justify-start gap-2">
+                    <span class="text-xs sm:text-sm font-medium text-slate-700 truncate">${item.label}</span>
+                    <span class="sm:hidden text-xs font-bold text-accent">${item.value}%</span>
+                  </div>
+                  <div class="sm:col-span-6 flex items-center">
+                    <!-- Синий прогресс-бар на светло-серой подложке (как в preferences.svg) -->
+                    <input 
+                      type="range" 
+                      min="10" 
+                      max="100" 
+                      value="${item.value}" 
+                      onchange="updateInterestValue(${idx}, this.value)"
+                      class="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer accent-[#2b64f6]"
+                      style="background: linear-gradient(to right, #2b64f6 0%, #2b64f6 ${item.value}%, #e2e8f0 ${item.value}%, #e2e8f0 100%);"
+                    >
+                  </div>
+                  <div class="hidden sm:block sm:col-span-1 text-right">
+                    <span class="text-xs font-bold text-slate-700">${item.value}%</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Справа карточка настроек уведомлений с синим переключателем toggle switch (как в preferences.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-6 space-y-6">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Настройки уведомлений</h3>
+              <p class="text-xs text-slate-500 mt-1">Управление рассылками и персональными подборками</p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Главный переключатель как в верхней правой части карточки preferences.svg -->
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Push-уведомления</p>
+                  <p class="text-xs text-slate-500">Статусы заказов и доставка</p>
+                </div>
+                <button 
+                  onclick="togglePrefSetting('notificationsEnabled')" 
+                  class="w-12 h-6 rounded-full transition-colors p-0.5 flex items-center ${state.preferences.notificationsEnabled ? 'bg-accent justify-end' : 'bg-slate-300 justify-start'}"
+                  aria-label="Переключить уведомления"
+                >
+                  <span class="w-5 h-5 rounded-full bg-white shadow-xs block"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <div>
+                  <p class="text-sm font-medium text-slate-800">Умные подборки</p>
+                  <p class="text-xs text-slate-500">На основе шкалы интересов</p>
+                </div>
+                <button 
+                  onclick="togglePrefSetting('personalRecommendations')" 
+                  class="w-12 h-6 rounded-full transition-colors p-0.5 flex items-center ${state.preferences.personalRecommendations ? 'bg-accent justify-end' : 'bg-slate-300 justify-start'}"
+                >
+                  <span class="w-5 h-5 rounded-full bg-white shadow-xs block"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                <div>
+                  <p class="text-sm font-medium text-slate-800">Снижение цен</p>
+                  <p class="text-xs text-slate-500">Скидки на избранные товары</p>
+                </div>
+                <button 
+                  onclick="togglePrefSetting('priceDropAlerts')" 
+                  class="w-12 h-6 rounded-full transition-colors p-0.5 flex items-center ${state.preferences.priceDropAlerts ? 'bg-accent justify-end' : 'bg-slate-300 justify-start'}"
+                >
+                  <span class="w-5 h-5 rounded-full bg-white shadow-xs block"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between py-2">
+                <div>
+                  <p class="text-sm font-medium text-slate-800">Еженедельный дайджест</p>
+                  <p class="text-xs text-slate-500">Обзоры новинок электроники</p>
+                </div>
+                <button 
+                  onclick="togglePrefSetting('weeklyDigest')" 
+                  class="w-12 h-6 rounded-full transition-colors p-0.5 flex items-center ${state.preferences.weeklyDigest ? 'bg-accent justify-end' : 'bg-slate-300 justify-start'}"
+                >
+                  <span class="w-5 h-5 rounded-full bg-white shadow-xs block"></span>
+                </button>
+              </div>
+            </div>
+
+            <button 
+              onclick="savePreferences()" 
+              class="w-full bg-accent hover:bg-accentHover text-white font-semibold text-sm py-3 px-4 rounded-xl transition shadow-sm"
+            >
+              Сохранить настройки
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 7: АВТОРИЗАЦИЯ (auth.svg)
+    // ------------------------------------------
+    function renderAuthPage() {
+      return `
+        <div class="min-h-[72vh] flex items-center justify-center py-6 page-transition">
+          <!-- Центрированная белая карточка с 2 полями ввода и широкой синей кнопкой (точно как в auth.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-8 sm:p-10 w-full max-w-md shadow-xs">
+            <div class="text-center mb-7">
+              <div class="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">Вход в аккаунт</h2>
+              <p class="text-xs text-slate-500 mt-1">Введите данные для доступа к бонусам и заказам TechnoMarket</p>
+            </div>
+
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1.5">Email</label>
+                <input 
+                  type="email" 
+                  id="auth-email" 
+                  required 
+                  value="${state.user.email}"
+                  placeholder="alexey.smirnov@technomarket.ru"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-medium text-slate-600">Пароль</label>
+                  <button type="button" onclick="showToast('Ссылка для сброса пароля отправлена на Email', 'info')" class="text-xs text-accent hover:underline">Забыли пароль?</button>
+                </div>
+                <input 
+                  type="password" 
+                  id="auth-password" 
+                  required 
+                  value="••••••••••••"
+                  placeholder="Введите пароль"
+                  class="w-full bg-white border border-cardBorder rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
+                >
+              </div>
+
+              <div class="pt-3">
+                <button 
+                  type="submit" 
+                  class="w-full bg-accent hover:bg-accentHover text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition shadow-sm"
+                >
+                  Войти
+                </button>
+              </div>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-500">
+              Нет аккаунта? 
+              <button onclick="showToast('Регистрация выполняется автоматически при первом входе')" class="text-accent font-semibold hover:underline">
+                Зарегистрироваться
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // СТРАНИЦА 8: АДМИН-ПАНЕЛЬ (admin.svg)
+    // ------------------------------------------
+    function renderAdminPage() {
+      const totalRevenue = state.orders.reduce((sum, o) => sum + o.total, 0);
+      const totalStock = state.products.reduce((sum, p) => sum + (p.stock || 10), 0);
+
+      return `
+        <div class="space-y-6 page-transition">
+          <!-- Сверху 4 карточки KPI (точно по макету admin.svg) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Общая выручка</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-xl sm:text-2xl font-bold text-slate-900">${formatPrice(totalRevenue)}</span>
+                <span class="text-xs font-semibold text-emerald-600">+18.4%</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Всего заказов</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-xl sm:text-2xl font-bold text-slate-900">${state.orders.length}</span>
+                <span class="text-xs font-semibold text-accent">Активные</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Пользователи</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-xl sm:text-2xl font-bold text-slate-900">1 482</span>
+                <span class="text-xs font-semibold text-emerald-600">+42 за нед.</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-cardBorder rounded-2xl p-5">
+              <span class="text-xs font-medium text-slate-500">Товаров в наличии</span>
+              <div class="flex items-end justify-between mt-2">
+                <span class="text-xl sm:text-2xl font-bold text-slate-900">${totalStock} шт.</span>
+                <span class="text-xs text-slate-400">${state.products.length} поз.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Снизу широкая таблица со списком заказов/товаров, разделённая тонкими горизонтальными линиями (как на admin.svg) -->
+          <div class="bg-white border border-cardBorder rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Управление заказами и ассортиментом</h2>
+                <p class="text-xs text-slate-500">Изменяйте статусы доставки или добавляйте новые позиции в каталог</p>
+              </div>
+              <button 
+                onclick="openAdminModal()" 
+                class="bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2 self-start sm:self-auto"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Добавить товар</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3">ID заказа</th>
+                    <th class="py-3 px-3">Покупатель</th>
+                    <th class="py-3 px-3">Состав заказа</th>
+                    <th class="py-3 px-3">Дата</th>
+                    <th class="py-3 px-3">Сумма</th>
+                    <th class="py-3 px-3 text-right">Статус</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${state.orders.map(order => `
+                    <tr class="hover:bg-pageBg/60 transition">
+                      <td class="py-3.5 px-3 font-bold text-slate-900 whitespace-nowrap">${order.id}</td>
+                      <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${order.customer}</td>
+                      <td class="py-3.5 px-3 text-slate-600 text-xs max-w-xs truncate">${order.items}</td>
+                      <td class="py-3.5 px-3 text-slate-400 text-xs whitespace-nowrap">${order.date}</td>
+                      <td class="py-3.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${formatPrice(order.total)}</td>
+                      <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                        <select 
+                          onchange="changeOrderStatus('${order.id}', this.value)" 
+                          class="border border-cardBorder rounded-lg px-2.5 py-1 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:border-accent"
+                        >
+                          <option value="В обработке" ${order.status === 'В обработке' ? 'selected' : ''}>В обработке</option>
+                          <option value="В пути" ${order.status === 'В пути' ? 'selected' : ''}>В пути</option>
+                          <option value="Доставлен" ${order.status === 'Доставлен' ? 'selected' : ''}>Доставлен</option>
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                   </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Инициализация приложения при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCartBadges();
+      renderCurrentPage();
+    });
+  </script>
 </body>
 </html>
-
