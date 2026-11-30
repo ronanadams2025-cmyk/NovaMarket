@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Корзина — TechnoMarket</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<script src="shared.js"></script>
+<script>
+const chg=(id,d)=>{const i=S.cart.find(c=>c.id==id);i.qty+=d;if(i.qty<=0)S.cart=S.cart.filter(c=>c.id!=id);save();rerender()};
+mount('cart',()=>`<div class="grid lg:grid-cols-3 gap-6 items-start"><div class="lg:col-span-2 ${card} p-6 min-h-[300px]"><h2 class="text-lg font-bold pb-3 border-b border-slate-100">Корзина товаров (${count()} шт.)</h2>
+${S.cart.length?S.cart.map(i=>{const p=prod(i.id);return `<div class="py-4 flex items-center justify-between gap-3 border-b border-slate-100"><div class="flex items-center gap-3"><span class="text-4xl">${p.e}</span><div><h3 class="text-sm font-semibold">${p.name}</h3><p class="text-xs text-slate-500">${fmt(p.price)} за шт.</p></div></div>
+<div class="flex items-center gap-3"><button onclick="chg(${p.id},-1)" class="w-7 h-7 bg-pageBg rounded-lg">−</button><b>${i.qty}</b><button onclick="chg(${p.id},1)" class="w-7 h-7 bg-pageBg rounded-lg">+</button><b class="w-24 text-right">${fmt(p.price*i.qty)}</b></div></div>`}).join(''):'<p class="py-16 text-center text-slate-500">В корзине пока нет товаров. <a href="catalog.html" class="text-accent">В каталог</a></p>'}</div>
+<div class="${card} p-6 space-y-3 text-sm"><h3 class="font-bold">Итоги заказа</h3><div class="flex justify-between"><span>Товары</span><span>${fmt(sub())}</span></div><div class="flex justify-between"><span>Скидка (5%)</span><span class="text-emerald-600">−${fmt(disc())}</span></div><div class="flex justify-between"><span>Доставка</span><span>Бесплатно</span></div>
+<div class="flex justify-between pt-3 border-t border-slate-100 text-lg font-bold"><span>Итого</span><span>${fmt(sub()-disc())}</span></div>
+<a href="checkout.html" class="block text-center py-3 ${btn}">Оформить заказ</a></div></div>`)
+</script></body></html>
